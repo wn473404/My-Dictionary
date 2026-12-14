@@ -89,7 +89,7 @@
 
       html += `<div class="card">`;
       html += `<div class="word-title">${entry.word}</div>`;
-      if (phonetic) html += `<div class="phonetic"><button class="copy-btn" onclick="copyText(this, '${escapeStr(phonetic)}')">复制</button>${phonetic}</div>`;
+      if (phonetic) html += `<div class="phonetic"><button class="copy-btn" onclick="copyText(this, '${escapeStr(phonetic)}')">Copy</button>${phonetic}</div>`;
       html += `</div>`;
 
       // 释义与用法
@@ -99,11 +99,11 @@
         (m.definitions || []).forEach(d => {
           const defText = d.definition;
           html += `<div class="def">`;
-          html += `<button class="copy-btn" onclick="copyText(this, '${escapeStr(defText)}')">复制</button>`;
+          html += `<button class="copy-btn" onclick="copyText(this, '${escapeStr(defText)}')">Copy</button>`;
           html += `${defText}</div>`;
           if (d.example) {
             html += `<div class="example">`;
-            html += `<button class="copy-btn" onclick="copyText(this, '${escapeStr(d.example)}')">复制</button>`;
+            html += `<button class="copy-btn" onclick="copyText(this, '${escapeStr(d.example)}')">Copy</button>`;
             html += `例：${d.example}</div>`;
           }
         });
@@ -119,8 +119,8 @@
 
     window.copyText = function(btn, text) {
       navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = '已复制';
-        setTimeout(() => btn.textContent = '复制', 1500);
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = 'Copy', 1500);
       });
     };
 
